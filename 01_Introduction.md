@@ -53,12 +53,6 @@ int main(int, char**)
 }
 ```
 
-### Atelier 1 · Du code source à la fenêtre de console
-
-1. **Retrouver les fichiers.** Passe en Release x64, génère le projet et lance-le. Retrouve le chemin de l’exécutable dans **Affichage → Sortie → Génération**. Ouvre son dossier dans l’Explorateur Windows. Quels fichiers doivent voyager ensemble pour que le test retrouve SDL sur un autre poste équipé du runtime C++ approprié ?
-2. **Provoquer une erreur de liaison.** Reviens en Debug x64. Dans les propriétés de **Debug uniquement**, remplace temporairement `SDL3.lib` par `SDL_absente.lib`. Régénère, relève la première erreur dans **Sortie** et identifie quel outil la signale. Rétablis `SDL3.lib`, puis régénère.
-3. **Expliquer ton diagnostic.** Si la compilation échoue sur la ligne `#include`, quel chemin dois-tu vérifier ? Si la génération réussit mais que Windows réclame une DLL au lancement, quel dossier dois-tu ouvrir ?
-
 ## 2. Ouvrir une première fenêtre
 
 Remplace le test par le programme suivant et relance avec **Ctrl+F5**. Tu dois voir une fenêtre bleu nuit de 800 × 600, que tu peux fermer avec la croix. `SDL_Window` représente la fenêtre du système. Le `SDL_Renderer` est l’objet auquel tu donnes les instructions de dessin.
@@ -119,7 +113,7 @@ Tant que la fenêtre reste ouverte, `SDL_RenderClear` remplit l’image avec la 
 
 **À essayer.** Les trois premières composantes règlent le rouge, le vert et le bleu de 0 à 255. Remplace `20, 30, 48` par `130, 30, 48`. Quelle couleur prévois-tu ? Relance pour vérifier.
 
-### Atelier 2 · Un interrupteur pour la lumière
+### Atelier 1 · Un interrupteur pour la lumière
 
 **Mission.** La fenêtre démarre bleu nuit. Une pression sur Espace passe au fond clair. Maintenir la touche doit laisser la couleur stable. Une deuxième pression revient au bleu nuit. Avant de coder, décide où conserver la couleur choisie et à quel moment elle doit changer.
 
@@ -187,7 +181,7 @@ int main(int, char**)
 
 **À essayer.** Remplace les quatre valeurs par `{0.0f, 0.0f, 120.0f, 40.0f}`. Avant de relancer, prédis où le rectangle apparaîtra et quel côté sera le plus long.
 
-### Atelier 3 · Construire un drapeau à partir d’un point d’ancrage
+### Atelier 2 · Construire un drapeau à partir d’un point d’ancrage
 
 **Cahier des charges.** Dessine au centre de la fenêtre un drapeau de 300 × 180 pixels, composé de trois bandes verticales de même largeur, bleue, blanche et rouge. Calcule d’abord sur papier le coin supérieur gauche du drapeau et les trois abscisses. Prévois ensuite comment garder les bandes jointives si la largeur totale passe à 360.
 
@@ -284,7 +278,7 @@ int main(int, char**)
 
 **Petit défi.** Place le carré à 20 pixels du coin supérieur gauche et double sa vitesse.
 
-### Atelier 4 · Mesurer un déplacement
+### Atelier 3 · Mesurer un déplacement
 
 **Prévisions.** Pour chaque combinaison, note `dx`, `dy` et la distance parcourue en 25 ms à 240 pixels/s, loin des bords. Essaie successivement →, ↑ + →, puis ← + →.
 
