@@ -334,16 +334,6 @@ Sur papier, fixe la cible à `{100, 100, 30, 30}`. Prédis le résultat pour un 
 3. Presse Espace à mi-parcours et vérifie que le carré revient au centre et la première balise en haut à gauche.
 4. Termine ensuite les trois prises. Sur fond vert, continue à bouger quelques secondes, puis relance avec Espace et termine une deuxième partie. Ferme enfin la fenêtre avec la croix.
 
-## 6. Démonstration et bilan
-
-Montre une partie à quelqu’un ou commente-la à voix haute. Indique l’instruction qui lit le clavier, celle qui change la position et celle qui affiche l’image. Pose un point d’arrêt sur la ligne qui enregistre une prise et vérifie qu’il est atteint exactement trois fois pendant une partie complète.
-
-Réponds de mémoire aux trois questions suivantes.
-
-1. Un camarade place `carre = depart;` au début de chaque image. Que verra-t-il en maintenant → ?
-2. Un rectangle de 80 × 50 doit rester entièrement visible dans une fenêtre de 800 × 600. Quelles sont les valeurs maximales de `x` et `y` ?
-3. Pourquoi utilise-t-on un événement pour recommencer la partie et l’état du clavier pour se déplacer ?
-
 ## Documentation officielle
 
 - [Créer une application console C++ avec Visual Studio — Microsoft Learn](https://learn.microsoft.com/fr-fr/cpp/build/vscpp-step-1-create)
