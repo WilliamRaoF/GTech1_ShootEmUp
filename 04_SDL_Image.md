@@ -92,7 +92,7 @@ Le troisième argument, **nullptr**, sélectionne le PNG entier. Pour le palet r
 
 Une *planche de sprites* regroupe plusieurs images dans une texture. La planche fournie mesure **128 × 32 pixels**. Chaque case carrée fait 32 pixels de côté. Le premier motif commence au bord gauche ; pour passer au motif suivant, décale la fenêtre de lecture d’une largeur de case. Tous les motifs ont le même centre dans leur case.
 
-![Planche des quatre balises](assets/balises.png)
+![Planche des quatre balises](illustrations/balises.png)
 
 La découpe de la planche utilise le rectangle **source**. La taille et la position de la balise active dans l’arène utilisent le rectangle **destination**. Tu peux vérifier les deux indépendamment : un mauvais symbole signale souvent une erreur de découpe ; un bon symbole mal placé signale plutôt une erreur de destination.
 
