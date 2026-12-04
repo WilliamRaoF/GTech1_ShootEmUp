@@ -4,7 +4,7 @@
 
 Regarde le paysage depuis la fenêtre d’un train. Un arbre tout près traverse ton champ de vision en un instant. Pendant ce temps, tu peux suivre du regard le même sommet à l’horizon. L’arbre et la montagne sont immobiles dans le paysage. C’est ton déplacement qui fait varier leurs positions apparentes à des vitesses différentes. Ce phénomène s’appelle la **parallaxe de mouvement**.
 
-![Paysage en mouvement. Observe la cime d’un sapin proche par rapport au soleil.](apercu.gif)
+![Paysage en mouvement. Observe la cime d’un sapin proche par rapport au soleil.](illustrations/apercu.gif)
 
 **À observer.** Choisis un sapin sombre et regarde-le passer devant une crête. Puis fixe le soleil. Dans quel sens chacun glisse-t-il lorsque la caméra avance vers la droite ? Lequel parcourt la plus grande distance à l’écran ?
 
