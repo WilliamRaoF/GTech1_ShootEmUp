@@ -260,7 +260,3 @@ Les objets du monde doivent partager la même vitesse longitudinale : la perspec
 - Trains : dessiner plusieurs faces projetées avec `SDL_RenderGeometry` plutôt qu'un simple sprite.
 - Score : utiliser la distance parcourue, puis afficher du texte avec SDL_ttf 3.
 - Décor texturé : attribuer des coordonnées UV aux sommets des quadrilatères. Pour limiter les déformations, subdiviser le sol en petites bandes de profondeur.
-
-## Limites de cette version
-
-Ce prototype utilise une caméra fixe, des sprites verticaux et une projection perspective manuelle ; ce n'est pas un moteur 3D complet. Les obstacles sont de simples panneaux 2D et les collisions utilisent des seuils approximatifs. Les dimensions, la vitesse et les commandes sont des choix de départ modifiables. Le code cible SDL 3.4 et SDL_image 3, mais n'a pas été compilé ni exécuté dans un environnement SDL ici. Les textures ne sont pas fournies ; elles sont facultatives.
