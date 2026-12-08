@@ -31,49 +31,13 @@ Plus `z` diminue, plus `scale` augmente. L'objet descend et grossit. On ne proje
 
 Avec une focale de 420 et une hauteur de caméra de 2, un objet au sol à z=20 apparaît 42 pixels sous l'horizon ; à z=5, il apparaît 168 pixels sous l'horizon.
 
-## 2. Préparer le projet
-
-```text
-Runner/
-├── CMakeLists.txt
-├── main.cpp
-└── assets/
-    ├── player.png    (facultatif)
-    └── obstacle.png  (facultatif)
-```
-
-Utilise des PNG transparents, vus de dos pour le joueur et de face pour les obstacles. Le programme fonctionne aussi sans images grâce à des rectangles de remplacement.
-
-`CMakeLists.txt` :
-
-```cmake
-cmake_minimum_required(VERSION 3.16)
-project(Runner LANGUAGES CXX)
-set(CMAKE_CXX_STANDARD 17)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-find_package(SDL3 CONFIG REQUIRED)
-find_package(SDL3_image CONFIG REQUIRED)
-add_executable(runner main.cpp)
-target_link_libraries(runner PRIVATE SDL3::SDL3 SDL3_image::SDL3_image)
-```
-
-Depuis le dossier du projet, avec SDL3 et SDL3_image installées :
-
-```bash
-cmake -S . -B build
-cmake --build build
-./build/runner
-```
-
-Sous Windows, lance l'exécutable généré (éventuellement dans `build/Debug`) depuis le dossier du projet. Les DLL SDL nécessaires doivent être accessibles. Si CMake ne trouve pas les bibliothèques, configure `CMAKE_PREFIX_PATH` vers leur installation.
-
-## 3. Dessiner le sol et les rails
+## 2. Dessiner le sol et les rails
 
 On projette les quatre sommets d'un rectangle du monde pour obtenir un trapèze à l'écran. `SDL_RenderGeometry` permet de dessiner ce quadrilatère avec deux triangles. Les rails sont des bandes étroites fixes dans le monde ; les traverses sont des bandes horizontales dont la profondeur diminue à chaque frame.
 
 Pour le mouvement infini, on utilise `fmod` sur la distance parcourue : chaque traverse qui sort du champ est remplacée par une nouvelle au loin. Les bandes sont limitées au plan proche avant projection.
 
-## 4. Déplacer les obstacles et le joueur
+## 3. Déplacer les obstacles et le joueur
 
 Chaque obstacle possède une voie (`-1`, `0`, `1`) et une profondeur `z`. À chaque frame :
 
@@ -85,7 +49,7 @@ Le joueur change de voie avec les flèches. Sa position latérale est interpolé
 
 Les sprites sont dessinés du plus éloigné au plus proche (algorithme du peintre), car le renderer 2D ne possède pas ici de tampon de profondeur.
 
-## 5. Programme complet : main.cpp
+## 4. Programme complet : main.cpp
 
 ```cpp
 #include <SDL3/SDL.h>
@@ -270,7 +234,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-## 6. Comprendre les réglages
+## 5. Comprendre les réglages
 
 | Constante | Effet |
 |---|---|
@@ -283,13 +247,13 @@ int main(int argc, char** argv) {
 
 Les dimensions des sprites sont exprimées en unités du monde, pas en pixels. Les collisions sont calculées dans le monde, indépendamment de la taille affichée. Les flèches gauche/droite changent de voie ; R relance après une collision ; Échap quitte.
 
-## 7. Ajouter du parallaxe et des bâtiments
+## 6. Ajouter du parallaxe et des bâtiments
 
 Dessine un ciel fixe avant le sol. Pour les bâtiments, crée des objets à `x = ±4`, avec une profondeur `z` qui diminue comme celle des obstacles. Projette-les avec `drawSprite`, puis recycle-les au loin lorsqu'ils franchissent le plan proche. Trie tous les sprites (bâtiments, obstacles et joueur) ensemble par profondeur pour conserver les bonnes superpositions.
 
 Les objets du monde doivent partager la même vitesse longitudinale : la perspective produit naturellement un déplacement apparent plus rapide au premier plan. Réserve les coefficients de parallaxe différents aux couches décoratives lointaines (montagnes, nuages, skyline).
 
-## 8. Aller plus loin
+## 7. Aller plus loin
 
 - Saut : ajouter une hauteur `playerY`, une vitesse verticale et la gravité ; projeter les pieds à cette hauteur et adapter les collisions.
 - Pièces : réutiliser la structure des obstacles avec un type différent.
